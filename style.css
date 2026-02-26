@@ -1,0 +1,337 @@
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #ff9ecf, #ff6fa5);
+    overflow-x: hidden;
+    color: white;
+    text-align: center;
+}
+
+/* Floating hearts */
+.hearts::before {
+    content: "💗 💕 💖 💘 💝";
+    font-size: 30px;
+    position: fixed;
+    width: 100%;
+    animation: floatHearts 15s linear infinite;
+}
+
+/* Ribbon effect */
+.folder::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 120%;
+    height: 30px;
+    background: linear-gradient(135deg, #ff9ecf, #ff6fa5);
+    transform: rotate(-2deg);
+    border-radius: 10px;
+}
+
+/* Cute bouquets (using emojis for now) */
+.folder::after {
+    content: "💐";
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    font-size: 40px;
+    transform: rotate(-15deg);
+}
+
+@keyframes floatHearts {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-100vh); }
+}
+
+.center-screen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+input {
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+    margin: 10px;
+    width: 200px;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: white;
+    color: #ff4f94;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #ffe6f2;
+}
+
+.hidden {
+    display: none;
+}
+
+.title {
+    margin-top: 80px;
+    font-size: 32px;
+}
+
+.folder-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-top: 60px;
+}
+
+
+.folder {
+    position: relative;
+    background: #ffe0eb;
+    padding: 40px 60px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.4s;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ff4f94;
+    text-shadow: 1px 1px 2px #fff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+.folder:hover {
+    transform: scale(1.12) rotate(-1deg);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    background: #ffb6d2;
+}
+
+.section {
+    padding: 80px 0 0 0;   /* top spacing only */
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;       /* center exactly like main screen */
+    position: relative;
+}
+
+video {
+    width: 500px;       /* fixed size instead of % */
+    max-width: 90%;     /* responsive on small screens */
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+.back-btn {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+}
+
+/* Floating bouquets */
+@keyframes floatBouquet {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-50vh) rotate(360deg); opacity: 0; }
+}
+
+.bouquet {
+    position: fixed;
+    font-size: 25px;
+    animation: floatBouquet 20s linear infinite;
+    z-index: 0;
+}
+
+
+.typing-text {
+    border-right: .15em solid #ff4f94;
+    white-space: nowrap;
+    overflow: hidden;
+    width: 0;
+    animation: typing 3s steps(30, end) forwards, blink .7s step-end infinite alternate;
+    font-size: 24px;
+    margin-top: 20px;
+    color: #fff;
+    text-shadow: 1px 1px 2px #ffa8c5;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+
+.hearts::before {
+    content: "💗 💕 💖 💘 💝 💞";
+    font-size: 25px;
+    position: fixed;
+    width: 100%;
+    animation: floatHearts 18s linear infinite;
+    opacity: 0.6;
+}
+
+.hearts::after {
+    content: "💓 💌 💕";
+    font-size: 18px;
+    position: fixed;
+    width: 100%;
+    animation: floatHearts 25s linear infinite reverse;
+    opacity: 0.5;
+}
+
+.video-file {
+    background: #ffe0eb;
+    padding: 25px 40px;
+    border-radius: 20px;
+    display: inline-block;
+    cursor: pointer;
+    font-size: 20px;
+    color: #ff4f94;
+    font-weight: bold;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transition: 0.3s;
+}
+
+.video-file:hover {
+    transform: scale(1.05);
+    background: #ffb6d2;
+}
+
+/* Fake Desktop */
+
+.desktop {
+    margin-top: 40px;
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 20px;
+}
+
+.file {
+    width: 100px;
+    text-align: center;
+    cursor: default;
+    padding: 10px;
+    border-radius: 10px;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.file:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.file:active {
+    background: rgba(255,255,255,0.4);
+}
+
+.icon {
+    font-size: 50px;
+}
+
+.file span {
+    display: block;
+    margin-top: 8px;
+    font-size: 14px;
+    color: white;
+    word-break: break-word;
+}
+
+.file.selected {
+    background: rgba(255,255,255,0.35);
+}
+
+.hearts,
+.bouquet {
+    pointer-events: none;
+}
+
+.desktop {
+    position: relative;
+    z-index: 5;
+}
+
+.banner {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin: 20px 0 40px 0;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* THIRD ROW POETRY BOX */
+
+.third-box {
+    margin-top: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: #ffe0eb;
+    padding: 40px 50px;
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.poem-left,
+.poem-right {
+    width: 45%;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #ff4f94;
+}
+
+.poem-left {
+    text-align: left;
+}
+
+.poem-right {
+    text-align: right;
+}
+
+/* MAIN SCREEN BANNER */
+.main-banner {
+    width: 80%;
+    max-width: 900px;
+    margin: 60px auto 40px auto;
+    display: block;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
+
+/* MAIN SCREEN POEMS */
+.main-poems {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto 100px auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.main-poems .poem-left,
+.main-poems .poem-right {
+    width: 40%;
+    font-size: 18px;
+    line-height: 1.8;
+    color: white;
+}
+
+.main-poems .poem-left {
+    text-align: left;
+}
+
+.main-poems .poem-right {
+    text-align: right;
+}

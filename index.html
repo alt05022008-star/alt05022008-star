@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>For You ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Floating Bouquets -->
+<div class="bouquet" style="left: 10%;">💐</div>
+<div class="bouquet" style="left: 50%; animation-delay: 5s;">💐</div>
+<div class="bouquet" style="left: 80%; animation-delay: 10s;">💐</div>
+
+<!-- Floating Hearts -->
+<div class="hearts"></div>
+
+<!-- PASSWORD SCREEN -->
+<div id="password-screen" class="center-screen">
+    <h1>Please password enter karein ♡</h1>
+    <input type="password" id="password-input" placeholder="Our little secret...">
+    <button onclick="checkPassword()">Unlock</button>
+    <p id="error-message"></p>
+</div>
+
+<!-- MAIN SCREEN -->
+<div id="main-screen" class="hidden">
+
+    <h1 class="title">Our World ♡</h1>
+<p class="typing-text">I hope you like it x! ♡</p>
+
+    <!-- ROW 1 -->
+    <div class="folder-container">
+        <div class="folder" onclick="openSection('media-section')">
+            🎀 Media
+        </div>
+
+        <div class="folder" onclick="openSection('about-section')">
+            💗 About Her
+        </div>
+    </div>
+
+    <!-- ROW 2 : BANNER -->
+    <img src="assets/banner.jpg" class="main-banner">
+
+    <!-- ROW 3 : POEMS -->
+    <div class="main-poems">
+
+        <div class="poem-left">
+            Sirf ap nahi shayir mai bhi hu<br>
+            Apse toh acha nahi lekin koshish mai bhi karta hu<br>
+            Bas itna bolna tha ki I'm sorry for whatever I did in the past<br>
+            Ab mai joh bhi hu badal gaya hu
+        </div>
+
+        <div class="poem-right">
+            There'll be times we fight or disagree<br>
+            Times will be such that one of us might want to flee<br>
+            But worry not for as I promised I'll always wait for you<br>
+            So continue to hold my hand and walk this mery journey with me
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MEDIA SECTION -->
+<div id="media-section" class="section hidden">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <h2>Drafts ♡</h2>
+   
+    <div class="desktop">
+        <div class="file" id="video-file">
+            <div class="icon">🎥</div>
+            <span>memory1.mp4</span>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<div id="about-section" class="section hidden">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <h2>About Her ♡</h2>
+    <p class="about-text">
+        She is the softest soul with the prettiest smile.
+        Every room feels warmer when she’s in it.
+    </p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
